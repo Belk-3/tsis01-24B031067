@@ -39,6 +39,7 @@ src/
 ## Navigation
 
 - **Sticky header:** a monogram link to the top, links to every section and the three language buttons. Any section is one click away (NFR-02).
+- **Header layout:** the header has two rows from 768 px up (brand and language buttons, then section links). The desktop wireframe shows one row. This was changed in iteration 2 so that the keyboard tab order matches the visual order (see `ai/exchange-03.md`).
 - **Narrow screens (below 768 px):** the section links collapse behind a menu button (`data-testid="menu"`, `aria-expanded`). The language buttons stay outside the menu, so they are always visible.
 - **Menu behaviour:** choosing a link closes the menu. The Escape key closes it too.
 - **Skip link:** "Skip to content" comes first in the tab order (NFR-03).

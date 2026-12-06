@@ -12,13 +12,13 @@ Every item below appears in all three languages (Kazakh, Russian, English). The 
 | C-04 | education | Previous school: Kazakh-Turkish Lyceum (KTL), Almaty, physics and mathematics track | my own text | me | planned |
 | C-05 | subjects | Completed IT subjects with short descriptions: ICT, Programming Principles I and II, Discrete Structures, Algorithms and Data Structures, Databases, Object-Oriented Programming and Design, Operating Systems and System Programming, Web Development | my transcript (names only) and my own descriptions | me | planned |
 | C-06 | subjects | Subjects in progress (fall 2026): Software Engineering, Computer Architecture, Advanced Networking | my own text | me | planned |
-| C-07 | activities | Hobbies: skiing, volleyball, reading (fantasy web novels; earlier manhwa and manga; currently the novel "Безграничный маг" [CONFIRM: English title]) | my own text | me | planned |
+| C-07 | activities | Hobbies: skiing, volleyball, reading (fantasy web novels; earlier manhwa and manga; currently the novel "Безграничный маг", title kept in the original in all three languages) | my own text | me | planned |
 | C-07a | activities | Experience: mathematics tutor at a learning centre, summer 2025 (3 months), lessons in Kazakh and Russian | my CV | me | planned |
 | C-08 | activities | Achievement: silver medal in informatics, Kazakhstan Bilim Olympiad (KBO), 2020 | my CV | me | planned |
 | C-09 | activities | Certificates (titles only): "AI Basics: Overview of AI" and "Search and AI (CRA Training Program)", Huawei Talent, 2025; "Calculus through Data & Modelling: Techniques of Integration", Johns Hopkins University on Coursera, 2026 | my CV | me | planned |
 | C-10 | projects | University Information System: Java 21, Gson, JSON; team of 4, OOP course; link to github.com/Belk-3/OOP-Design | my repository | me and teammates (link to my own copy) | planned |
 | C-11 | projects | Smart Campus room booking: TypeScript, React, Vite, Tailwind CSS, Vitest; Software Engineering course; link to github.com/Belk-3/SWEt | my repository | me | planned |
-| C-12 | projects | Shanyraq real-estate marketplace: Angular 17, TypeScript, Django REST Framework, SQLite; team of 3; link to the public team repository [CONFIRM: URL] | team repository on a teammate's account | team of 3, I am a co-author | planned |
+| C-12 | projects | Shanyraq real-estate marketplace: Angular 17, TypeScript, Django REST Framework, SQLite; team of 3; link to the public team repository github.com/Nurisssss/Shanyraq | team repository on a teammate's account | team of 3, I am a co-author | planned |
 | C-13 | projects | Course labs: Python (Programming Principles II), HTML, CSS, JavaScript (Web Development); github.com/Belk-3/Web-Dev, github.com/Belk-3/all-labs-pp2 | my repositories | me | planned |
 | C-14 | projects | This website: link to its public repository | this repository | me | planned |
 | C-15 | plans | Internship next semester in DevOps or network engineering; long-term goal: systems architecture | my own text | me | planned |
