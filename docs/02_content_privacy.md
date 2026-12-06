@@ -9,7 +9,7 @@ Every item below appears in all three languages (Kazakh, Russian, English). The 
 | C-01 | intro | Display name "Bekzhan M" and a one-paragraph introduction | my own text | me | planned |
 | C-02 | intro | Languages I speak: Kazakh C2, Russian C2, English B2+, Turkish B1 | my own text | me | planned |
 | C-03 | education | KBTU (Almaty), bachelor programme "Computer Systems and Software", 3rd year | my own text | me | planned |
-| C-04 | education | Previous school: Kazakh-Turkish Lyceum (KTL), Almaty, physics and mathematics track | my own text | me | planned |
+| C-04 | education | Previous school: Kazakh-Turkish Lyceum (KTL), Taldykorgan, physics and mathematics track | my own text | me | planned |
 | C-05 | subjects | Completed IT subjects with short descriptions: ICT, Programming Principles I and II, Discrete Structures, Algorithms and Data Structures, Databases, Object-Oriented Programming and Design, Operating Systems and System Programming, Web Development | my transcript (names only) and my own descriptions | me | planned |
 | C-06 | subjects | Subjects in progress (fall 2026): Software Engineering, Computer Architecture, Advanced Networking | my own text | me | planned |
 | C-07 | activities | Hobbies: skiing, volleyball, reading (fantasy web novels; earlier manhwa and manga; currently the novel "Безграничный маг", title kept in the original in all three languages) | my own text | me | planned |
@@ -21,7 +21,7 @@ Every item below appears in all three languages (Kazakh, Russian, English). The 
 | C-12 | projects | Shanyraq real-estate marketplace: Angular 17, TypeScript, Django REST Framework, SQLite; team of 3; link to the public team repository github.com/Nurisssss/Shanyraq | team repository on a teammate's account | team of 3, I am a co-author | planned |
 | C-13 | projects | Course labs: Python (Programming Principles II), HTML, CSS, JavaScript (Web Development); github.com/Belk-3/Web-Dev, github.com/Belk-3/all-labs-pp2 | my repositories | me | planned |
 | C-14 | projects | This website: link to its public repository | this repository | me | planned |
-| C-15 | plans | Internship next semester in DevOps or network engineering; long-term goal: systems architecture | my own text | me | planned |
+| C-15 | plans | Next semester: an internship as a network engineer or system administrator; long-term: DevOps, and later systems architecture | my own text | me | planned |
 | C-16 | contact | University email b_myrzabekov@kbtu.kz, GitHub Belk-3, Telegram t.me/bbb_sens | my accounts | me | planned |
 | C-17 | privacy | Short privacy statement | my own text | me | planned |
 | C-18 | all | Icons and fonts | decided in T3/T4, listed in LICENSES.md | third parties | n/a |
@@ -52,7 +52,7 @@ Nothing is stored in an authenticated area, because the site has no login (`has_
 ## Permissions
 
 - **Other people.** The site names no other person and shows no photos of anyone. Team projects say "team of 3" or "team of 4" without names.
-- **Shanyraq.** I am one of three authors, but the repository is hosted on a teammate's GitHub account, so the link shows the teammate's username. The repository is public, and the teammate is told about the link before launch [CONFIRM].
+- **Shanyraq.** I am one of three authors, but the repository is hosted on a teammate's GitHub account, so the link shows the teammate's username. The repository is public, and the teammate was told about the link before launch.
 - **Internship plans.** The site does not name the teacher who may help with an internship.
 - **Third-party assets.** Every icon, font or library goes into `LICENSES.md` with its source, owner and license before it is committed.
 

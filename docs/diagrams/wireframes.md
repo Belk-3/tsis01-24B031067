@@ -35,7 +35,7 @@ Boxes show layout only. The real colours, fonts and spacing are set in `src/asse
 |  | [Repository ->]  | | [Repository ->]  | | [Repository ->]  | |            | |
 |  +------------------+ +------------------+ +------------------+ +------------+ |
 +--------------------------------------------------------------------------------+
-|  #plans   Next semester: internship (DevOps / networks) -> goal: architecture   |
+|  #plans   Next: internship (network / sysadmin) -> later DevOps -> architecture |
 +--------------------------------------------------------------------------------+
 |  #contact                           |  Form                                    |
 |  Email (KBTU) / GitHub / Telegram   |  Name    [______________]                |

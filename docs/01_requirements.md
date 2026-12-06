@@ -7,7 +7,7 @@ The full list with stable IDs is in [`requirements.csv`](requirements.csv): 13 f
 | Audience | What they need |
 | --- | --- |
 | KBTU teachers | Check my education, subjects and projects; grade the site against the TSIS requirements |
-| Internship employers and recruiters (DevOps, networking) | Understand my skills quickly and open my code |
+| Internship employers and recruiters (networking, system administration) | Understand my skills quickly and open my code |
 | Classmates and other students | Find my projects and a way to contact me |
 
 Visitors read Kazakh, Russian or English and use both desktop and mobile devices.
