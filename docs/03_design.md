@@ -56,7 +56,7 @@ src/
 
 ## Storage
 
-The only stored item is the chosen language: `localStorage` key `lang`, value `kk`, `ru` or `en`. Nothing else is stored: no cookies, no analytics and no server-side storage. The contact form does not send data to the server. It builds a `mailto:` link that the visitor's own email app opens. The privacy section explains this (AC-11).
+The only stored item is the chosen language: `localStorage` key `lang`, value `kk`, `ru` or `en`. Nothing else is stored: the site sets no cookies of its own, uses no analytics and has no server-side storage. The only cookie is `__test`, set by InfinityFree's security check (see `06_deployment.md`, Hosting limitations). The contact form does not send data to the server. It builds a `mailto:` link that the visitor's own email app opens. The privacy section explains this (AC-11).
 
 ## Design decisions and trade-offs
 

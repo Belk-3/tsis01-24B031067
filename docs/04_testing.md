@@ -52,7 +52,7 @@ The tester's answer, quoted in full (original in Russian, with my translation):
 
 - **No blocking problems.** The tester found none on their device.
 - **Name not translated.** In the Kazakh and Russian versions the name stays "Bekzhan M" in Latin letters. This is defect D-06 below.
-- **Telegram link.** The tester was unsure whether a Telegram link is safe to publish. The Telegram username is a contact channel I chose to publish (C-16 in `02_content_privacy.md`). [CONFIRM: the phone number behind the account is hidden in Telegram's privacy settings (Phone number: Nobody), so the link shows no phone number.]
+- **Telegram link.** The tester was unsure whether a Telegram link is safe to publish. The Telegram username is a contact channel I chose to publish (C-16 in `02_content_privacy.md`). The phone number behind the account is hidden in Telegram's privacy settings (Phone number: Nobody), so the link shows no phone number.
 - **Limit of this test.** The tester gave one overall answer, not a result for each task, so the per-task table in `user-test-plan.md` was not filled in.
 
 **My own manual checks.** I also tested the site myself in Firefox on desktop (T-26) and on an iPhone 13 Pro in the Telegram in-app browser and in Safari (T-27). Both passed; the screenshots are in `evidence/desktop/` and `evidence/phone/`.

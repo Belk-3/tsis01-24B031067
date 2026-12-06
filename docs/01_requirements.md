@@ -56,7 +56,7 @@ In scope: a static personal website in Kazakh, Russian and English with these se
 
 - No login or restricted area (`has_auth: false`), so no private content is stored on the site.
 - No backend, database, CMS or blog.
-- No analytics, cookies or third-party trackers.
+- No analytics, no cookies of the site's own (the host's `__test` security cookie is outside the site's control) and no third-party trackers.
 - No photographs.
 - No languages other than Kazakh, Russian and English.
 - No custom domain.
