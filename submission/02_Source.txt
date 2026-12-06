@@ -1,2 +1,3 @@
-Repository: https://github.com/
-Vibe platform project: https://
+Repository: https://github.com/Belk-3/tsis01-24B031067
+Vibe platform project: https://github.com/Belk-3/tsis01-24B031067
+Vibe platform: Claude Code (Anthropic), run locally in the Claude desktop app; it has no hosted project page, so the AI-generated code and the AI exchanges are kept in this repository (src/, ai/, docs/evidence/).

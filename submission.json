@@ -1,17 +1,21 @@
 {
-  "student_id": "",
-  "full_name": "",
-  "group": "",
-  "site_url": "https://",
-  "repo_url": "https://github.com/",
+  "student_id": "24B031067",
+  "full_name": "Bekzhan Myrzabekov",
+  "group": "Thu, 14 - 17",
+  "site_url": "https://bekzhanm.freedev.app",
+  "repo_url": "https://github.com/Belk-3/tsis01-24B031067",
   "release_tag": "v1.0",
-  "vibe_platform": "",
-  "vibe_project_url": "",
+  "vibe_platform": "Claude Code",
+  "vibe_project_url": "https://github.com/Belk-3/tsis01-24B031067",
   "languages": [
     "kk",
     "ru",
     "en"
   ],
   "has_auth": false,
-  "known_limitations": []
+  "known_limitations": [
+    "InfinityFree's free plan runs a JavaScript security check: it sets a technical cookie (__test), adds ?i=1 to the address on the first visit, and clients without JavaScript (curl, simple crawlers) only see the check page",
+    "The contact form opens the visitor's own email app (mailto:); the site cannot send email itself or confirm that a message was sent",
+    "Free hosting: no uptime guarantee and limited resources"
+  ]
 }

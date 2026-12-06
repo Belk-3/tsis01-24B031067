@@ -1,4 +1,7 @@
-URL: https://
-Commit: v1.0
-Test credentials: see submission form / not required
+URL: https://bekzhanm.freedev.app
+Commit: v1.0 (the full 40-character SHA of tag v1.0 is given in the submission form)
+Test credentials: not required (the site has no login)
 Known limitations:
+- InfinityFree's free plan runs a JavaScript security check: it sets a technical cookie (__test), adds ?i=1 to the address on the first visit, and clients without JavaScript only see the check page.
+- The contact form opens the visitor's own email app (mailto:); the site cannot send email itself or confirm that a message was sent.
+- Free hosting: no uptime guarantee and limited resources.
