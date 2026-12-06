@@ -13,7 +13,8 @@ A static personal website for Bekzhan M (KBTU student) in Kazakh, Russian and En
 | Local preview | `python -m http.server 8000 --directory src`, then open http://localhost:8000 |
 | Check that the language files have the same keys | `python -c "import json;k=[set(json.load(open(f'src/assets/i18n/{l}.json',encoding='utf-8'))) for l in ('kk','ru','en')];print('OK' if k[0]==k[1]==k[2] else k[0]^k[1]|k[0]^k[2])"` |
 | Search for private data before a release | `git grep -n -i -E "\+7|@icloud|password|token|secret" -- src docs` |
-| Deploy | Upload the contents of `src/` to `htdocs` with the InfinityFree File Manager or FTP |
+| Bump the asset version before every upload (CSS and JS in `index.html` and `404.html` are loaded with `?v=<version>`; the host caches them for 30 days) | `python -c "import re,sys,pathlib;v=sys.argv[1].encode();ps=[pathlib.Path(p) for p in ('src/index.html','src/404.html')];[p.write_bytes(re.sub(rb'\?v=[\w.-]+',b'?v='+v,p.read_bytes())) for p in ps];print(sorted({m.decode() for p in ps for m in re.findall(rb'\?v=[\w.-]+',p.read_bytes())}))" 2026-12-06.2` with a new version, for example the date and a counter. It must print exactly one version |
+| Deploy | Bump the asset version (row above), then upload the contents of `src/` to `htdocs` with the InfinityFree File Manager or FTP |
 
 ## Conventions
 

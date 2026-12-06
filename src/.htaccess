@@ -12,3 +12,19 @@ RewriteCond %{HTTP:X-Forwarded-Proto} !https
 RewriteCond %{HTTPS} off
 RewriteCond %{HTTP:CF-Visitor} !{"scheme":"https"}
 RewriteRule (.*) https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# Caching. The host gives .html, .css and .js a 30-day cache by default.
+# - HTML: the browser must check with the server on every visit (it still reuses its copy
+#   if the file has not changed), so a new upload shows at once.
+# - CSS and JS keep the long cache; index.html and 404.html load them with ?v=<version>,
+#   which is bumped before every upload, so a changed file has a new URL.
+# - JSON already gets max-age=0 from the host and is not touched here.
+# The IfModule blocks make the server skip these lines if a module is missing.
+<IfModule mod_expires.c>
+  ExpiresByType text/html "access plus 0 seconds"
+</IfModule>
+<IfModule mod_headers.c>
+  <FilesMatch "\.html$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>
