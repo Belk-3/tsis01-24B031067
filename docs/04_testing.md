@@ -66,7 +66,7 @@ The tester's answer, quoted in full (original in Russian, with my translation):
 | D-03 | The browser console warned about a form that targets `mailto:` from an HTTPS page | Same check | low | `f713dcf`: the form has no `mailto:` action; the script builds the link | T-09 PASS |
 | D-04 | InfinityFree serves `.html`, `.css` and `.js` with a 30-day cache, so after an upload returning visitors kept old files | My check after the second upload | high | `86309bf`: versioned asset URLs (`?v=2026-12-06.1`) and `Cache-Control: no-cache` for HTML in `.htaccess` (`ai/exchange-05.md`) | T-18 FAIL for a browser that cached the old page → T-29 PASS after one normal reload |
 | D-05 | Wrong facts: the school is in Taldykorgan, not Almaty; the next-semester plan is an internship as a network engineer or system administrator, not DevOps | My own review of the texts | medium | `f713dcf` (site) and `56bf1a4` (inventory) | T-01, T-02 and my reading of all three languages |
-| D-06 | The name stays "Bekzhan M" in Latin letters in the Kazakh and Russian versions | Tester 1 | low | [decision in the agentic review step, see `05_ai_review.md`] | [re-test] |
+| D-06 | The name stays "Bekzhan M" in Latin letters in the Kazakh and Russian versions | Tester 1 | low | Fixed together with the review decisions: «Бекжан М.» in Kazakh and Russian (visible name, title, meta description); "Bekzhan M" stays in English (commit 7d24e89) | Agent re-test locally; checked on the live site after upload 4 |
 
 ## HTTPS, input validation, secrets, authentication, failure handling, backup
 

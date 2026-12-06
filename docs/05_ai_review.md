@@ -5,13 +5,13 @@
 I used Claude Code (model `claude-opus-5-5`, Claude Opus 5.5) in two sessions of the Claude desktop app:
 
 1. **Planning session.** It read the assignment and made the plan (exchange 01). It also helped me draft the documents in `docs/`, which I reviewed and corrected; those drafting messages are not copied into `ai/`. It checked the deployed site in its browser, and that check found defects D-01 to D-04.
-2. **Development session.** It was opened in the repository folder, so its only context was `AGENTS.md` and `docs/`, not my personal notes. It wrote all the code: implementation in exchanges 02 and 03, then debugging (04), refactoring (05), testing (06) and review (07).
+2. **Development session.** It was opened in the repository folder, so its only context was `AGENTS.md` and `docs/`, not my personal notes. It wrote all the code: implementation in exchanges 02 and 03, then debugging (04), refactoring (05), testing (06) and the agentic review. The review exchange is summarised in this file; its full text was not exported in time, so `ai/` holds exchanges 01 to 06.
 
-All exchanges, with exact prompts and complete responses, are in `ai/exchange-01.md` to `ai/exchange-07.md`.
+All exchanges, with exact prompts and complete responses, are in `ai/exchange-01.md` to `ai/exchange-06.md`.
 
 ## Context given to the agent
 
-The review prompt (exchange 07) did not just say "review my code". It gave the agent:
+The review prompt did not just say "review my code". It gave the agent:
 
 - **Files to read:**
   - `AGENTS.md`: scope, commands, conventions, required markers;
@@ -37,13 +37,13 @@ I checked every finding myself before deciding. Summary: 6 accepted, 1 corrected
 | ID | Suggestion | Decision | Reason | Evidence (commit, file, test) |
 | --- | --- | --- | --- | --- |
 | R-01 | AC-11, NFR-04 and the design say "no cookies", but the live site has InfinityFree's `__test` cookie. Reword the documents, not the site | accepted | Confirmed by T-11 (FAIL): the site text was right, but the requirement was out of date | `docs/requirements.csv` (AC-11, NFR-04), `docs/01_requirements.md`, `docs/03_design.md`; re-test T-28 PASS |
-| R-02 | Browsers that cached the page before `86309bf` keep old files. Hard-reload (Ctrl+F5) every device; add a post-upload check | corrected | The post-upload check is useful, but a hard reload is not needed. One normal reload is enough, because the server now sends `Cache-Control: no-cache` for HTML. I verified this in T-29 | T-29 PASS, `docs/evidence/test-run.md#t-29`; post-upload step in `README.md` and `AGENTS.md` ([apply commit]) |
-| R-03 | A 1000-letter Cyrillic message makes a `mailto:` link of about 6,000 characters, which some email apps cut off. Lower `maxlength` | accepted | The arithmetic is right (one Cyrillic letter is 6 characters after URL encoding). 300 letters keeps the link under about 2,000 characters | `src/index.html` `maxlength="300"` ([apply commit]); form tests T-08, T-09 |
-| R-04 | Every JSON parse error is treated as the host's security check, so a typo in a dictionary would cause a pointless reload | accepted | Confirmed by reading `src/assets/js/i18n.js`: `notJson` was set for any parse error | `src/assets/js/i18n.js` ([apply commit]); T-17 re-run |
-| R-05 | `window.siteI18n` and `t()` are never used, and the comment says they serve `main.js` | accepted | Confirmed with `grep -rn siteI18n src`: only defined, never called | `src/assets/js/i18n.js` ([apply commit]) |
+| R-02 | Browsers that cached the page before `86309bf` keep old files. Hard-reload (Ctrl+F5) every device; add a post-upload check | corrected | The post-upload check is useful, but a hard reload is not needed. One normal reload is enough, because the server now sends `Cache-Control: no-cache` for HTML. I verified this in T-29 | T-29 PASS, `docs/evidence/test-run.md#t-29`; post-upload step in `README.md` and `AGENTS.md` (7d24e89) |
+| R-03 | A 1000-letter Cyrillic message makes a `mailto:` link of about 6,000 characters, which some email apps cut off. Lower `maxlength` | accepted | The arithmetic is right (one Cyrillic letter is 6 characters after URL encoding). 300 letters keeps the link under about 2,000 characters | `src/index.html` `maxlength="300"` (7d24e89); form tests T-08, T-09 |
+| R-04 | Every JSON parse error is treated as the host's security check, so a typo in a dictionary would cause a pointless reload | accepted | Confirmed by reading `src/assets/js/i18n.js`: `notJson` was set for any parse error | `src/assets/js/i18n.js` (7d24e89); T-17 re-run |
+| R-05 | `window.siteI18n` and `t()` are never used, and the comment says they serve `main.js` | accepted | Confirmed with `grep -rn siteI18n src`: only defined, never called | `src/assets/js/i18n.js` (7d24e89) |
 | R-06 | The contact address appears in 6 places; move it out of the translated sentences | rejected | In Kazakh the address sits inside the sentence and takes a case ending ("…b_myrzabekov@kbtu.kz мекенжайына жазыңыз"). Splitting it into a separate element would make the Kazakh and Russian sentences unnatural. The address rarely changes, and `grep -rn "kbtu.kz" src` finds every copy | `src/assets/i18n/kk.json` (`form.opened`); no change |
-| R-07 | Add basic security headers: `X-Content-Type-Options`, `Referrer-Policy`, `X-Frame-Options`; no full CSP | accepted | The live site sent none of them. They are cheap and do not affect the host's check page. CSP was left out because it might block InfinityFree's inline check script | `src/.htaccess` ([apply commit]); response headers on the live site; T-17 re-run |
-| R-08 | Sections that have not faded in yet may hide the focus ring from keyboard users for 600 ms | accepted | Plausible and not tested before (the test browser used reduced motion). A one-line CSS rule removes the risk | `src/assets/css/style.css` `:focus-within` rule ([apply commit]) |
+| R-07 | Add basic security headers: `X-Content-Type-Options`, `Referrer-Policy`, `X-Frame-Options`; no full CSP | accepted | The live site sent none of them. They are cheap and do not affect the host's check page. CSP was left out because it might block InfinityFree's inline check script | `src/.htaccess` (7d24e89); response headers on the live site; T-17 re-run |
+| R-08 | Sections that have not faded in yet may hide the focus ring from keyboard users for 600 ms | accepted | Plausible and not tested before (the test browser used reduced motion). A one-line CSS rule removes the risk | `src/assets/css/style.css` `:focus-within` rule (7d24e89) |
 
 In the same step I also fixed defect **D-06** from the user test: the name is now «Бекжан М.» in the Kazakh and Russian versions.
 

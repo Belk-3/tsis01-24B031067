@@ -137,7 +137,7 @@ I fixed the language bug, the cookie wording and the mailto: warning, and applie
 
 - After the upload I checked the live site. I set an invalid `__test` cookie and clicked KK: the page reloaded once, passed the check and opened in Kazakh, and the address was cleaned.
 - This check also revealed defect D-04 (caching), handled in exchange 05.
-- R-04 was fixed in the review step (exchange 07).
+- R-04 was fixed in the review step (commit 7d24e89).
 
 ## Verification sources
 

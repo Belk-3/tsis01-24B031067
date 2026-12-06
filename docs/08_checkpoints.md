@@ -35,11 +35,11 @@
 - **Teacher review:** not held individually.
 - **Criteria:** traceability, executed tests, defects, agentic review, corrections.
 - **Evidence:** `docs/tests.csv`, `docs/04_testing.md`, `docs/05_ai_review.md`.
-- **What changed afterwards:** [to be filled after testing and review]
+- **What changed afterwards:** Two failed tests (T-11, T-18) were fixed and re-tested (T-28, T-29). The agentic review gave 8 findings: 6 accepted, 1 corrected, 1 rejected; the fixes and D-06 are in commit 7d24e89.
 
 ## 05 Launch
 
 - **Teacher review:** not held individually; demonstration only if I am selected for the defence.
 - **Criteria:** public URL, final evidence, reflection, short demonstration.
 - **Evidence:** `docs/06_deployment.md`, `docs/07_reflection.md`, tag `v1.0`.
-- **What changed afterwards:** [to be filled at launch]
+- **What changed afterwards:** Upload 4 (the reviewed version) went live on 6 December 2026; the release is tagged v1.0.
