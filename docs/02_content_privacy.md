@@ -8,7 +8,7 @@ Every item below appears in all three languages (Kazakh, Russian, English). The 
 | --- | --- | --- | --- | --- | --- |
 | C-01 | intro | Display name "Bekzhan M" and a one-paragraph introduction | my own text | me | planned |
 | C-02 | intro | Languages I speak: Kazakh C2, Russian C2, English B2+, Turkish B1 | my own text | me | planned |
-| C-03 | education | KBTU, bachelor programme "Computer Systems and Software", 3rd year | my own text | me | planned |
+| C-03 | education | KBTU (Almaty), bachelor programme "Computer Systems and Software", 3rd year | my own text | me | planned |
 | C-04 | education | Previous school: Kazakh-Turkish Lyceum (KTL), Almaty, physics and mathematics track | my own text | me | planned |
 | C-05 | subjects | Completed IT subjects with short descriptions: ICT, Programming Principles I and II, Discrete Structures, Algorithms and Data Structures, Databases, Object-Oriented Programming and Design, Operating Systems and System Programming, Web Development | my transcript (names only) and my own descriptions | me | planned |
 | C-06 | subjects | Subjects in progress (fall 2026): Software Engineering, Computer Architecture, Advanced Networking | my own text | me | planned |
@@ -16,10 +16,10 @@ Every item below appears in all three languages (Kazakh, Russian, English). The 
 | C-07a | activities | Experience: mathematics tutor at a learning centre, summer 2025 (3 months), lessons in Kazakh and Russian | my CV | me | planned |
 | C-08 | activities | Achievement: silver medal in informatics, Kazakhstan Bilim Olympiad (KBO), 2020 | my CV | me | planned |
 | C-09 | activities | Certificates (titles only): "AI Basics: Overview of AI" and "Search and AI (CRA Training Program)", Huawei Talent, 2025; "Calculus through Data & Modelling: Techniques of Integration", Johns Hopkins University on Coursera, 2026 | my CV | me | planned |
-| C-10 | projects | University Information System: Java, team of 4, OOP course, link to github.com/Belk-3/OOP-Design | my repository | me and teammates (link to my own copy) | planned |
-| C-11 | projects | Smart Campus room booking: Software Engineering course, link to github.com/Belk-3/SWEt | my repository | me | planned |
-| C-12 | projects | Shanyraq real-estate marketplace: Angular and Django REST Framework, team of 3; link to the public team repository [CONFIRM: URL] | team repository on a teammate's account | team of 3, I am a co-author | planned |
-| C-13 | projects | Course labs: github.com/Belk-3/Web-Dev, github.com/Belk-3/all-labs-pp2 | my repositories | me | planned |
+| C-10 | projects | University Information System: Java 21, Gson, JSON; team of 4, OOP course; link to github.com/Belk-3/OOP-Design | my repository | me and teammates (link to my own copy) | planned |
+| C-11 | projects | Smart Campus room booking: TypeScript, React, Vite, Tailwind CSS, Vitest; Software Engineering course; link to github.com/Belk-3/SWEt | my repository | me | planned |
+| C-12 | projects | Shanyraq real-estate marketplace: Angular 17, TypeScript, Django REST Framework, SQLite; team of 3; link to the public team repository [CONFIRM: URL] | team repository on a teammate's account | team of 3, I am a co-author | planned |
+| C-13 | projects | Course labs: Python (Programming Principles II), HTML, CSS, JavaScript (Web Development); github.com/Belk-3/Web-Dev, github.com/Belk-3/all-labs-pp2 | my repositories | me | planned |
 | C-14 | projects | This website: link to its public repository | this repository | me | planned |
 | C-15 | plans | Internship next semester in DevOps or network engineering; long-term goal: systems architecture | my own text | me | planned |
 | C-16 | contact | University email b_myrzabekov@kbtu.kz, GitHub Belk-3, Telegram t.me/bbb_sens | my accounts | me | planned |
@@ -34,7 +34,7 @@ There are no photographs on the site. The header shows a text monogram "BM" made
 | --- | --- | --- |
 | First name and surname initial ("Bekzhan M") | public | enough to identify me professionally |
 | Full surname | omitted on the site | not needed for the site's purpose. It appears only in `submission.json`, because the course requires it |
-| Student ID | omitted on the site | required by the course in the repository name, not shown on the website |
+| Student ID | omitted from the page text | the course requires it in the repository name, so it appears only in the URL of the "This website" repository link |
 | University, programme, year of study | public | required content |
 | Previous school and city | public | required content |
 | School graduation year, years of study | omitted | owner's choice; not needed |
