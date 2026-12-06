@@ -33,7 +33,40 @@ Test run T6 on 2026-12-06 against https://bekzhanm.freedev.app (commit `86309bf`
 
 ## Manual user testing
 
+**Tester 1: another person.**
+
+| Field | Value |
+| --- | --- |
+| Tester | Tester 1 (name not published, agreed to take part) |
+| Background | Classmate, competitive programmer (ICPC); did not take part in building the site |
+| Format | Remote: I sent the link and the eight tasks from [`evidence/user-test-plan.md`](evidence/user-test-plan.md) over Telegram, and the tester answered in their own words |
+| Date | 2026-12-06, about 21:20 (UTC+5), deployed site at commit `86309bf` |
+
+The tester's answer, quoted in full (original in Russian, with my translation):
+
+> Просмотрел, вроде все норм, единственное фио не меняется на кз,ру (вроде не критично, хз). А еще вроде в tsis было сказано не делиться номером и гпа, у тебя их нет так что норм (насчет телеграмма не уверен)
+
+> "I looked through it and everything seems fine. The only thing is that the name does not change in KZ and RU (probably not critical, not sure). Also, I think TSIS said not to share your phone number and GPA. You don't have them, so that's fine (not sure about Telegram)."
+
+**What I learned**
+
+- **No blocking problems.** The tester found none on their device.
+- **Name not translated.** In the Kazakh and Russian versions the name stays "Bekzhan M" in Latin letters. This is defect D-06 below.
+- **Telegram link.** The tester was unsure whether a Telegram link is safe to publish. The Telegram username is a contact channel I chose to publish (C-16 in `02_content_privacy.md`). [CONFIRM: the phone number behind the account is hidden in Telegram's privacy settings (Phone number: Nobody), so the link shows no phone number.]
+- **Limit of this test.** The tester gave one overall answer, not a result for each task, so the per-task table in `user-test-plan.md` was not filled in.
+
+**My own manual checks.** I also tested the site myself in Firefox on desktop (T-26) and on an iPhone 13 Pro in the Telegram in-app browser and in Safari (T-27). Both passed; the screenshots are in `evidence/desktop/` and `evidence/phone/`.
+
 ## Defects and corrections
+
+| ID | Defect | Found by | Severity | Correction | Verified by |
+| --- | --- | --- | --- | --- | --- |
+| D-01 | On the live site, Kazakh and Russian did not load when InfinityFree's `__test` cookie was stale: the dictionary request returned the host's security-check page instead of JSON | My check of the deployed site after the first upload | high | `f713dcf`: if a dictionary response is not JSON, the page reloads once with `?i18n-retry=1` so the check sets a fresh cookie; no reload loop (`ai/exchange-04.md`) | T-17 PASS |
+| D-02 | The privacy text said the site uses no cookies, but the host's security check sets `__test` | Same check | medium | `f713dcf`: the text now says the site sets no cookies of its own and names the host's cookie; AC-11 reworded | T-11 FAIL (old AC wording) → T-28 PASS |
+| D-03 | The browser console warned about a form that targets `mailto:` from an HTTPS page | Same check | low | `f713dcf`: the form has no `mailto:` action; the script builds the link | T-09 PASS |
+| D-04 | InfinityFree serves `.html`, `.css` and `.js` with a 30-day cache, so after an upload returning visitors kept old files | My check after the second upload | high | `86309bf`: versioned asset URLs (`?v=2026-12-06.1`) and `Cache-Control: no-cache` for HTML in `.htaccess` (`ai/exchange-05.md`) | T-18 FAIL for a browser that cached the old page → T-29 PASS after one normal reload |
+| D-05 | Wrong facts: the school is in Taldykorgan, not Almaty; the next-semester plan is an internship as a network engineer or system administrator, not DevOps | My own review of the texts | medium | `f713dcf` (site) and `56bf1a4` (inventory) | T-01, T-02 and my reading of all three languages |
+| D-06 | The name stays "Bekzhan M" in Latin letters in the Kazakh and Russian versions | Tester 1 | low | [decision in the agentic review step, see `05_ai_review.md`] | [re-test] |
 
 ## HTTPS, input validation, secrets, authentication, failure handling, backup
 
