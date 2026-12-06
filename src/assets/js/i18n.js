@@ -88,9 +88,61 @@
     if (!response.ok) {
       throw new Error('HTTP ' + response.status + ' for ' + lang + '.json');
     }
-    const dict = await response.json();
+    const text = await response.text();
+    let dict;
+    try {
+      dict = JSON.parse(text);
+    } catch (parseError) {
+      // InfinityFree answers a request without a valid __test cookie with its security check page
+      // (HTML, status 200). fetch() cannot run that page's script, so the cookie is not renewed.
+      const error = new Error(lang + '.json is not JSON (probably the hosting security check page)');
+      error.notJson = true;
+      throw error;
+    }
     cache.set(lang, dict);
     return dict;
+  }
+
+  /*
+    Recovery from the hosting security check: reload the page once, so the check runs in the
+    browser and sets a fresh cookie. The loop guard is the address itself, not storage:
+    - the reload adds ?i18n-retry=1;
+    - InfinityFree's check redirects back with ?i=1.
+    If either parameter is already in the address, this page load has already been through
+    a reload or the check, so the site does not reload again and shows the notice instead.
+    Both parameters are removed from the address after a successful load.
+  */
+  const RETRY_PARAM = 'i18n-retry';
+  const CHECK_PARAM = 'i';
+
+  function alreadyRetried() {
+    const params = new URLSearchParams(window.location.search);
+    return params.has(RETRY_PARAM) || params.has(CHECK_PARAM);
+  }
+
+  function reloadForSecurityCheck(lang, remember) {
+    if (alreadyRetried()) {
+      return false;
+    }
+    if (remember) {
+      saveLanguage(lang); // the visitor's choice, so the reloaded page opens in it
+    }
+    const url = new URL(window.location.href);
+    if (url.searchParams.has(URL_PARAM)) {
+      url.searchParams.set(URL_PARAM, lang);
+    }
+    url.searchParams.set(RETRY_PARAM, '1');
+    window.location.replace(url);
+    return true;
+  }
+
+  function clearRetryParams() {
+    const url = new URL(window.location.href);
+    if (url.searchParams.has(RETRY_PARAM) || url.searchParams.has(CHECK_PARAM)) {
+      url.searchParams.delete(RETRY_PARAM);
+      url.searchParams.delete(CHECK_PARAM);
+      window.history.replaceState(window.history.state, '', url);
+    }
   }
 
   function applyDictionary(dict) {
@@ -154,6 +206,7 @@
       current = lang;
       markActiveButton(lang);
       showLoadNotice(false);
+      clearRetryParams();
       if (remember) {
         saveLanguage(lang);
         syncUrlLanguage(lang);
@@ -161,6 +214,9 @@
       return true;
     } catch (error) {
       console.error('i18n: could not load "' + lang + '"', error);
+      if (requested === lang && error.notJson && reloadForSecurityCheck(lang, remember)) {
+        return false; // the page is reloading; no notice
+      }
       if (requested === lang) {
         markActiveButton(current);
         if (!silent) {

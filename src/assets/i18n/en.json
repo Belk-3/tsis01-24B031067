@@ -19,7 +19,7 @@
   "common.newTab": "(opens in a new tab)",
 
   "intro.role": "3rd-year student at KBTU · Computer Systems and Software",
-  "intro.text": "Here you can find my education, the subjects I have completed, my projects and my plans. Next semester I am planning an internship in DevOps or network engineering.",
+  "intro.text": "Here you can find my education, the subjects I have completed, my projects and my plans. Next semester I am planning an internship as a network engineer or system administrator.",
   "intro.ctaProjects": "View projects",
   "intro.ctaContact": "Contact me",
   "intro.langsTitle": "Languages I speak",
@@ -33,7 +33,7 @@
   "education.uniCity": "Almaty",
   "education.uniProgramme": "Bachelor’s programme “Computer Systems and Software”, 3rd year",
   "education.schoolLabel": "School",
-  "education.schoolName": "Kazakh-Turkish Lyceum (KTL), Almaty",
+  "education.schoolName": "Kazakh-Turkish Lyceum (KTL), Taldykorgan",
   "education.schoolTrack": "Physics and mathematics track",
 
   "subjects.title": "Subjects",
@@ -92,9 +92,9 @@
 
   "plans.title": "Plans",
   "plans.nextLabel": "Next semester",
-  "plans.next": "An internship in DevOps or network engineering",
+  "plans.next": "An internship as a network engineer or system administrator",
   "plans.longLabel": "Long-term goal",
-  "plans.long": "Work in systems architecture",
+  "plans.long": "DevOps, and later systems architecture",
 
   "contact.title": "Contact",
   "contact.intro": "You can reach me by university email, on GitHub or on Telegram, or send a message with the form.",
@@ -114,7 +114,7 @@
   "form.error.messageRequired": "Please write a message.",
 
   "privacy.title": "Privacy",
-  "privacy.p1": "This site does not use cookies, analytics or trackers, and it does not load anything from other websites.",
+  "privacy.p1": "The site itself sets no cookies, uses no analytics or trackers and loads nothing from other websites. The hosting provider’s security check (InfinityFree) sets one technical cookie, __test, to block bots.",
   "privacy.p2": "The site saves one thing: the language you choose. It is kept in your own browser (localStorage, key “lang”) and is never sent anywhere. Clearing this site’s data in your browser removes it.",
   "privacy.p3": "The contact form and links open your own email app or Telegram. The site itself does not receive or store your messages.",
   "privacy.p4": "The hosting provider, InfinityFree, may keep standard server access logs, such as the IP address, the time of a request and the page requested.",

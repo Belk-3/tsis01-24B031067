@@ -198,6 +198,9 @@
         openedNotice.hidden = false;
       }
     });
+
+    // The submit handler is in place, so the form can be shown (see .contact-form in style.css).
+    form.classList.add('is-ready');
   }
 
   /* ---------- 3. Fade-in on scroll ---------- */

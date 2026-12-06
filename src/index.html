@@ -52,7 +52,7 @@
         <div class="intro-text">
           <p class="intro-role" data-i18n="intro.role">3rd-year student at KBTU · Computer Systems and Software</p>
           <h1 class="intro-name" id="intro-title">Bekzhan M</h1>
-          <p class="intro-lead" data-i18n="intro.text">Here you can find my education, the subjects I have completed, my projects and my plans. Next semester I am planning an internship in DevOps or network engineering.</p>
+          <p class="intro-lead" data-i18n="intro.text">Here you can find my education, the subjects I have completed, my projects and my plans. Next semester I am planning an internship as a network engineer or system administrator.</p>
           <div class="intro-actions">
             <a class="btn btn-primary" href="#projects" data-i18n="intro.ctaProjects">View projects</a>
             <a class="btn btn-ghost" href="#contact" data-i18n="intro.ctaContact">Contact me</a>
@@ -84,7 +84,7 @@
           </article>
           <article class="card edu-card">
             <p class="card-label" data-i18n="education.schoolLabel">School</p>
-            <h3 data-i18n="education.schoolName">Kazakh-Turkish Lyceum (KTL), Almaty</h3>
+            <h3 data-i18n="education.schoolName">Kazakh-Turkish Lyceum (KTL), Taldykorgan</h3>
             <p data-i18n="education.schoolTrack">Physics and mathematics track</p>
           </article>
         </div>
@@ -323,11 +323,11 @@
         <ol class="plan-path">
           <li class="card plan-step">
             <p class="card-label" data-i18n="plans.nextLabel">Next semester</p>
-            <p class="plan-text" data-i18n="plans.next">An internship in DevOps or network engineering</p>
+            <p class="plan-text" data-i18n="plans.next">An internship as a network engineer or system administrator</p>
           </li>
           <li class="card plan-step">
             <p class="card-label" data-i18n="plans.longLabel">Long-term goal</p>
-            <p class="plan-text" data-i18n="plans.long">Work in systems architecture</p>
+            <p class="plan-text" data-i18n="plans.long">DevOps, and later systems architecture</p>
           </li>
         </ol>
       </div>
@@ -358,9 +358,9 @@
             </ul>
           </div>
 
-          <!-- The form never talks to a server: main.js turns valid input into a mailto: link.
-               The mailto action is only a fallback; without JavaScript the form is hidden by CSS. -->
-          <form class="card contact-form" id="contact-form" action="mailto:b_myrzabekov@kbtu.kz" method="post" enctype="text/plain" novalidate
+          <!-- The form never talks to a server and has no action: main.js turns valid input into a
+               mailto: link. CSS hides the form until main.js has attached its submit handler. -->
+          <form class="card contact-form" id="contact-form" novalidate
                 aria-labelledby="form-title" data-mailto="b_myrzabekov@kbtu.kz"
                 data-subject="Message from the website" data-i18n-attr="data-subject:form.mailSubject">
             <h3 class="card-title" id="form-title" data-i18n="form.title">Write a message</h3>
@@ -408,7 +408,7 @@
           <h2 id="privacy-title" data-i18n="privacy.title">Privacy</h2>
         </div>
         <div class="privacy-box">
-          <p data-i18n="privacy.p1">This site does not use cookies, analytics or trackers, and it does not load anything from other websites.</p>
+          <p data-i18n="privacy.p1">The site itself sets no cookies, uses no analytics or trackers and loads nothing from other websites. The hosting provider’s security check (InfinityFree) sets one technical cookie, __test, to block bots.</p>
           <p data-i18n="privacy.p2">The site saves one thing: the language you choose. It is kept in your own browser (localStorage, key “lang”) and is never sent anywhere. Clearing this site’s data in your browser removes it.</p>
           <p data-i18n="privacy.p3">The contact form and links open your own email app or Telegram. The site itself does not receive or store your messages.</p>
           <p data-i18n="privacy.p4">The hosting provider, InfinityFree, may keep standard server access logs, such as the IP address, the time of a request and the page requested.</p>

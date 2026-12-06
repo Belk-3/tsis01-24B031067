@@ -835,8 +835,9 @@ main {
   overflow-wrap: anywhere;
 }
 
-/* The form needs JavaScript to build the email, so it is hidden without it; the links above still work. */
-.no-js .contact-form {
+/* The form has no action and needs JavaScript to build the email. It stays hidden until main.js
+   has attached its submit handler, so it can never be submitted anywhere; the links above still work. */
+.contact-form:not(.is-ready) {
   display: none;
 }
 
