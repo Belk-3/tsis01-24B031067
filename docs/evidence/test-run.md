@@ -688,3 +688,27 @@ Manual, Firefox on desktop. To be run and filled in by Bekzhan.
 ## T-27
 
 Manual, Bekzhan's own phone. To be run and filled in by Bekzhan.
+
+
+<a id="t-29"></a>
+## T-29: re-test of T-18 (stale cached page) after one normal reload
+
+Run by the planning Claude Code session in the app's built-in browser (Chromium), 2026-12-06, about 21:30 (UTC+5).
+
+Before the reload, navigating to `https://bekzhanm.freedev.app/` without a query string:
+
+```
+{ "navTransfer": 0,
+  "before": ["/assets/css/style.css 0", "/assets/js/i18n.js 0", "/assets/js/main.js 0", "/assets/i18n/kk.json 300"] }
+```
+
+After `location.reload()`:
+
+```
+{ "url": "https://bekzhanm.freedev.app/", "navType": "reload", "navTransfer": 5439,
+  "assets": ["/assets/css/style.css?v=2026-12-06.1 0", "/assets/js/i18n.js?v=2026-12-06.1 0",
+             "/assets/js/main.js?v=2026-12-06.1 0", "/assets/i18n/kk.json 300"],
+  "school": "Қазақ-түрік лицейі (ҚТЛ), Талдықорған" }
+```
+
+A normal reload revalidates the page with the server, which now sends `Cache-Control: no-cache`, so the browser switches to the versioned assets.

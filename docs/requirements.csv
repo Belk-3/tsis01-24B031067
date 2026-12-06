@@ -39,4 +39,4 @@ AC-09,AC,US-06,"Given valid input, When I press Send, Then my email app opens wi
 US-07,US,NFR-03,"As a keyboard user I want to use the whole site without a mouse so that I can reach all content",medium,2
 AC-10,AC,US-07,"Given the home page, When I press Tab repeatedly, Then a skip link and every link, button and form field get a visible focus in a logical order",medium,2
 US-08,US,FR-11,"As a visitor I want to know what data the site collects so that I can trust it",high,1
-AC-11,AC,US-08,"Given any language, When I open the privacy section, Then it says the site uses no cookies or analytics and keeps only the language choice in my browser",high,1
+AC-11,AC,US-08,"Given any language, When I open the privacy section, Then it says the site sets no cookies of its own and uses no analytics, names the hosting provider's technical __test cookie, and says that only the language choice is kept in my browser",high,1
