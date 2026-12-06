@@ -1023,6 +1023,13 @@ main {
     opacity: 1;
     transform: none;
   }
+
+  /* Keyboard focus can reach a section before it has faded in: show it at once, so the focus is visible. */
+  .reveal .section:focus-within {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
 }
 
 @media print {

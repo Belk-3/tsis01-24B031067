@@ -94,10 +94,16 @@
       dict = JSON.parse(text);
     } catch (parseError) {
       // InfinityFree answers a request without a valid __test cookie with its security check page
-      // (HTML, status 200). fetch() cannot run that page's script, so the cookie is not renewed.
-      const error = new Error(lang + '.json is not JSON (probably the hosting security check page)');
-      error.notJson = true;
-      throw error;
+      // (HTML, status 200, loads /aes.js). fetch() cannot run that page's script, so the cookie is
+      // not renewed. Only that case is marked notJson, which allows the recovery reload below;
+      // a broken dictionary file is reported as a normal error without a reload.
+      const type = response.headers.get('content-type') || '';
+      if (type.includes('text/html') || text.includes('/aes.js')) {
+        const error = new Error(lang + '.json is the hosting security check page, not JSON');
+        error.notJson = true;
+        throw error;
+      }
+      throw new Error(lang + '.json is not valid JSON: ' + parseError.message);
     }
     cache.set(lang, dict);
     return dict;
@@ -227,28 +233,11 @@
     }
   }
 
-  function t(key, fallback) {
-    const dict = cache.get(current);
-    if (dict && typeof dict[key] === 'string') {
-      return dict[key];
-    }
-    return fallback === undefined ? key : fallback;
-  }
-
   document.querySelectorAll('button[data-lang]').forEach(function (button) {
     button.addEventListener('click', function () {
       setLanguage(button.getAttribute('data-lang'), { remember: true });
     });
   });
-
-  // Small API for main.js.
-  window.siteI18n = {
-    setLanguage: setLanguage,
-    t: t,
-    get lang() {
-      return current;
-    }
-  };
 
   const initial = pickInitialLanguage();
   // The English text is already in the HTML, so a failed first load of English needs no notice.

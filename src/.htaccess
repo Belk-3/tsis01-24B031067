@@ -28,3 +28,14 @@ RewriteRule (.*) https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
     Header set Cache-Control "no-cache"
   </FilesMatch>
 </IfModule>
+
+# Security headers for every response:
+# - nosniff: the browser uses the declared file type and does not guess another one;
+# - Referrer-Policy: other sites see only https://bekzhanm.freedev.app, never the full address;
+# - X-Frame-Options: no other site may show this site inside a frame (clickjacking).
+# No Content-Security-Policy: it could block InfinityFree's security check page (inline script and /aes.js).
+<IfModule mod_headers.c>
+  Header set X-Content-Type-Options "nosniff"
+  Header set Referrer-Policy "strict-origin-when-cross-origin"
+  Header set X-Frame-Options "DENY"
+</IfModule>

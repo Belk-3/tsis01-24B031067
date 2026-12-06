@@ -15,6 +15,7 @@ A static personal website for Bekzhan M (KBTU student) in Kazakh, Russian and En
 | Search for private data before a release | `git grep -n -i -E "\+7|@icloud|password|token|secret" -- src docs` |
 | Bump the asset version before every upload (CSS and JS in `index.html` and `404.html` are loaded with `?v=<version>`; the host caches them for 30 days) | `python -c "import re,sys,pathlib;v=sys.argv[1].encode();ps=[pathlib.Path(p) for p in ('src/index.html','src/404.html')];[p.write_bytes(re.sub(rb'\?v=[\w.-]+',b'?v='+v,p.read_bytes())) for p in ps];print(sorted({m.decode() for p in ps for m in re.findall(rb'\?v=[\w.-]+',p.read_bytes())}))" 2026-12-06.2` with a new version, for example the date and a counter. It must print exactly one version |
 | Deploy | Bump the asset version (row above), then upload the contents of `src/` to `htdocs` with the InfinityFree File Manager or FTP |
+| Check after every upload | Open https://bekzhanm.freedev.app/ without a query string, reload once (F5; HTML is sent with `no-cache`, so a normal reload replaces an older cached copy), and check that the page source shows the new `?v=` on the CSS and JS links |
 
 ## Conventions
 

@@ -26,6 +26,8 @@ The site is plain HTML, CSS and JavaScript with no build step and no dependencie
 
    Then open http://localhost:8000.
 2. **Deploy.** First bump the asset version: CSS and JS are loaded with `?v=<version>` in `src/index.html` and `src/404.html`, and InfinityFree lets browsers cache them for 30 days, so a changed file needs a new URL. Run the bump command from [`AGENTS.md`](AGENTS.md) (Commands) with a new version, for example `2026-12-06.2`; it must print exactly one version. Then upload the contents of `src/` (including `.htaccess`) to `htdocs` on InfinityFree with the File Manager or FTP.
+
+   After the upload, open https://bekzhanm.freedev.app/ without a query string and reload it once (F5): the server sends HTML with `no-cache`, so a normal reload replaces an older copy the browser may hold. Then check the page source (Ctrl+U): the CSS and JS links must show the new `?v=`.
 3. **Check.** Open https://bekzhanm.freedev.app and test all three languages on desktop and mobile ([`docs/06_deployment.md`](docs/06_deployment.md)).
 
 ## Repository map
