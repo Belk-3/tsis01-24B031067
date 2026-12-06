@@ -3,9 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Bekzhan M — KBTU, Computer Systems and Software</title>
-  <meta name="description" content="Personal website of Bekzhan M: KBTU, Computer Systems and Software, 3rd year. Education, subjects, projects, plans and contacts.">
+  <title data-i18n="meta.title">Bekzhan M — KBTU, Computer Systems and Software</title>
+  <meta name="description" content="Personal website of Bekzhan M: KBTU, Computer Systems and Software, 3rd year. Education, subjects, projects, plans and contacts." data-i18n-attr="content:meta.description">
   <meta name="color-scheme" content="light">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/css/style.css">
   <script src="assets/js/i18n.js" defer></script>
   <script src="assets/js/main.js" defer></script>
@@ -19,6 +20,12 @@
         <span class="monogram" aria-hidden="true">BM</span>
         <span class="brand-name">Bekzhan M</span>
       </a>
+
+      <div class="lang-switch" role="group" aria-label="Choose language" data-i18n-attr="aria-label:header.langGroup">
+        <button type="button" data-testid="lang-kk" data-lang="kk" lang="kk" title="Қазақша" aria-pressed="false">KK</button>
+        <button type="button" data-testid="lang-ru" data-lang="ru" lang="ru" title="Русский" aria-pressed="false">RU</button>
+        <button type="button" data-testid="lang-en" data-lang="en" lang="en" title="English" aria-pressed="true">EN</button>
+      </div>
 
       <button class="menu-button" type="button" data-testid="menu" aria-expanded="false" aria-controls="site-nav" aria-label="Menu" data-i18n-attr="aria-label:header.menu">
         <span class="menu-icon" aria-hidden="true"></span>
@@ -35,12 +42,6 @@
           <li><a href="#privacy" data-i18n="nav.privacy">Privacy</a></li>
         </ul>
       </nav>
-
-      <div class="lang-switch" role="group" aria-label="Choose language" data-i18n-attr="aria-label:header.langGroup">
-        <button type="button" data-testid="lang-kk" data-lang="kk" lang="kk" title="Қазақша" aria-pressed="false">KK</button>
-        <button type="button" data-testid="lang-ru" data-lang="ru" lang="ru" title="Русский" aria-pressed="false">RU</button>
-        <button type="button" data-testid="lang-en" data-lang="en" lang="en" title="English" aria-pressed="true">EN</button>
-      </div>
     </div>
   </header>
 
@@ -78,7 +79,7 @@
         <div class="grid grid-2">
           <article class="card edu-card">
             <p class="card-label" data-i18n="education.uniLabel">University</p>
-            <h3>KBTU</h3>
+            <h3>KBTU, <span data-i18n="education.uniCity">Almaty</span></h3>
             <p data-i18n="education.uniProgramme">Bachelor’s programme “Computer Systems and Software”, 3rd year</p>
           </article>
           <article class="card edu-card">
@@ -212,7 +213,9 @@
             <h3 lang="en">University Information System</h3>
             <p data-i18n="proj.uis.desc">A team project for the object-oriented programming course.</p>
             <ul class="tags">
-              <li>Java</li>
+              <li>Java 21</li>
+              <li>Gson</li>
+              <li>JSON</li>
               <li data-i18n="projects.team4">Team of 4</li>
             </ul>
             <p class="project-links">
@@ -227,6 +230,13 @@
           <article class="card project">
             <h3 lang="en">Smart Campus</h3>
             <p data-i18n="proj.campus.desc">A room booking system for the campus, made for the Software Engineering course.</p>
+            <ul class="tags">
+              <li>TypeScript</li>
+              <li>React</li>
+              <li>Vite</li>
+              <li>Tailwind CSS</li>
+              <li>Vitest</li>
+            </ul>
             <p class="project-links">
               <a href="https://github.com/Belk-3/SWEt" target="_blank" rel="noopener noreferrer">
                 <span data-i18n="projects.repo">Repository</span><span class="visually-hidden">: Smart Campus</span>
@@ -240,26 +250,48 @@
             <h3>Shanyraq</h3>
             <p data-i18n="proj.shanyraq.desc">A real-estate marketplace.</p>
             <ul class="tags">
-              <li>Angular</li>
+              <li>Angular 17</li>
+              <li>TypeScript</li>
               <li>Django REST Framework</li>
+              <li>SQLite</li>
               <li data-i18n="projects.team3">Team of 3</li>
             </ul>
-            <!-- CONFIRM (C-12): add the public team repository link here once the URL is confirmed. -->
+            <p class="project-links">
+              <a href="https://github.com/Nurisssss/Shanyraq" target="_blank" rel="noopener noreferrer">
+                <span data-i18n="projects.repo">Repository</span><span class="visually-hidden">: Shanyraq</span>
+                <span class="visually-hidden" data-i18n="common.newTab">(opens in a new tab)</span>
+                <span class="ext" aria-hidden="true">↗</span>
+              </a>
+            </p>
           </article>
 
           <article class="card project">
             <h3 data-i18n="proj.labs.title">Course labs</h3>
-            <p data-i18n="proj.labs.desc">Lab work for the Web Development and Programming Principles II courses.</p>
-            <p class="project-links">
-              <a href="https://github.com/Belk-3/Web-Dev" target="_blank" rel="noopener noreferrer">
-                Web-Dev <span class="visually-hidden" data-i18n="common.newTab">(opens in a new tab)</span>
-                <span class="ext" aria-hidden="true">↗</span>
-              </a>
-              <a href="https://github.com/Belk-3/all-labs-pp2" target="_blank" rel="noopener noreferrer">
-                all-labs-pp2 <span class="visually-hidden" data-i18n="common.newTab">(opens in a new tab)</span>
-                <span class="ext" aria-hidden="true">↗</span>
-              </a>
-            </p>
+            <p data-i18n="proj.labs.desc">Lab assignments from two courses, each in its own repository.</p>
+            <ul class="lab-list">
+              <li>
+                <p class="lab-course" data-i18n="subj.web.name">Web Development</p>
+                <ul class="tags">
+                  <li>HTML</li>
+                  <li>CSS</li>
+                  <li>JavaScript</li>
+                </ul>
+                <a href="https://github.com/Belk-3/Web-Dev" target="_blank" rel="noopener noreferrer">
+                  Web-Dev <span class="visually-hidden" data-i18n="common.newTab">(opens in a new tab)</span>
+                  <span class="ext" aria-hidden="true">↗</span>
+                </a>
+              </li>
+              <li>
+                <p class="lab-course" data-i18n="proj.labs.pp2">Programming Principles II</p>
+                <ul class="tags">
+                  <li>Python</li>
+                </ul>
+                <a href="https://github.com/Belk-3/all-labs-pp2" target="_blank" rel="noopener noreferrer">
+                  all-labs-pp2 <span class="visually-hidden" data-i18n="common.newTab">(opens in a new tab)</span>
+                  <span class="ext" aria-hidden="true">↗</span>
+                </a>
+              </li>
+            </ul>
           </article>
 
           <article class="card project">
@@ -307,21 +339,65 @@
           <span class="section-num" aria-hidden="true">06</span>
           <h2 id="contact-title" data-i18n="contact.title">Contact</h2>
         </div>
-        <p class="section-intro" data-i18n="contact.intro">You can reach me by university email, on GitHub or on Telegram.</p>
-        <ul class="contact-list">
-          <li>
-            <span class="card-label" data-i18n="contact.emailLabel">University email</span>
-            <a href="mailto:b_myrzabekov@kbtu.kz">b_myrzabekov@kbtu.kz</a>
-          </li>
-          <li>
-            <span class="card-label">GitHub</span>
-            <a href="https://github.com/Belk-3" target="_blank" rel="noopener noreferrer">github.com/Belk-3 <span class="visually-hidden" data-i18n="common.newTab">(opens in a new tab)</span></a>
-          </li>
-          <li>
-            <span class="card-label">Telegram</span>
-            <a href="https://t.me/bbb_sens" target="_blank" rel="noopener noreferrer">t.me/bbb_sens <span class="visually-hidden" data-i18n="common.newTab">(opens in a new tab)</span></a>
-          </li>
-        </ul>
+        <div class="contact-grid">
+          <div class="contact-info">
+            <p class="section-intro" data-i18n="contact.intro">You can reach me by university email, on GitHub or on Telegram, or send a message with the form.</p>
+            <ul class="contact-list">
+              <li>
+                <span class="card-label" data-i18n="contact.emailLabel">University email</span>
+                <a href="mailto:b_myrzabekov@kbtu.kz">b_myrzabekov@kbtu.kz</a>
+              </li>
+              <li>
+                <span class="card-label">GitHub</span>
+                <a href="https://github.com/Belk-3" target="_blank" rel="noopener noreferrer">github.com/Belk-3 <span class="visually-hidden" data-i18n="common.newTab">(opens in a new tab)</span></a>
+              </li>
+              <li>
+                <span class="card-label">Telegram</span>
+                <a href="https://t.me/bbb_sens" target="_blank" rel="noopener noreferrer">t.me/bbb_sens <span class="visually-hidden" data-i18n="common.newTab">(opens in a new tab)</span></a>
+              </li>
+            </ul>
+          </div>
+
+          <!-- The form never talks to a server: main.js turns valid input into a mailto: link.
+               The mailto action is only a fallback; without JavaScript the form is hidden by CSS. -->
+          <form class="card contact-form" id="contact-form" action="mailto:b_myrzabekov@kbtu.kz" method="post" enctype="text/plain" novalidate
+                aria-labelledby="form-title" data-mailto="b_myrzabekov@kbtu.kz"
+                data-subject="Message from the website" data-i18n-attr="data-subject:form.mailSubject">
+            <h3 class="card-title" id="form-title" data-i18n="form.title">Write a message</h3>
+            <p class="form-note" id="form-note" data-i18n="form.note">All fields are required. “Send” opens your own email app with the message filled in. This site does not send or store anything.</p>
+
+            <div class="field">
+              <label for="cf-name" data-i18n="form.name">Your name</label>
+              <input id="cf-name" name="name" type="text" autocomplete="name" maxlength="100" required>
+              <p class="field-error" id="cf-name-error" hidden>
+                <span data-error="required" data-i18n="form.error.nameRequired">Please enter your name.</span>
+              </p>
+            </div>
+
+            <div class="field">
+              <label for="cf-email" data-i18n="form.email">Your email</label>
+              <input id="cf-email" name="email" type="email" autocomplete="email" maxlength="254" spellcheck="false" required>
+              <p class="field-error" id="cf-email-error" hidden>
+                <span data-error="required" data-i18n="form.error.emailRequired">Please enter your email address.</span>
+                <span data-error="invalid" data-i18n="form.error.emailInvalid">Please enter a valid email address, for example name@example.com.</span>
+              </p>
+            </div>
+
+            <div class="field">
+              <label for="cf-message" data-i18n="form.message">Message</label>
+              <textarea id="cf-message" name="message" rows="5" maxlength="1000" required></textarea>
+              <p class="field-error" id="cf-message-error" hidden>
+                <span data-error="required" data-i18n="form.error.messageRequired">Please write a message.</span>
+              </p>
+            </div>
+
+            <button class="btn btn-primary" type="submit" aria-describedby="form-note" data-i18n="form.submit">Send</button>
+
+            <div class="form-status" role="status">
+              <p data-form-opened data-i18n="form.opened" hidden>Your email app should now open with the message filled in. If nothing happens, write to b_myrzabekov@kbtu.kz.</p>
+            </div>
+          </form>
+        </div>
       </div>
     </section>
 
@@ -333,8 +409,9 @@
         </div>
         <div class="privacy-box">
           <p data-i18n="privacy.p1">This site does not use cookies, analytics or trackers, and it does not load anything from other websites.</p>
-          <p data-i18n="privacy.p2">The only thing it can remember is the language you choose. That choice stays in your own browser (localStorage) and is never sent anywhere.</p>
-          <p data-i18n="privacy.p3">The contact links open your own email app or Telegram. The site itself does not receive or store your messages.</p>
+          <p data-i18n="privacy.p2">The site saves one thing: the language you choose. It is kept in your own browser (localStorage, key “lang”) and is never sent anywhere. Clearing this site’s data in your browser removes it.</p>
+          <p data-i18n="privacy.p3">The contact form and links open your own email app or Telegram. The site itself does not receive or store your messages.</p>
+          <p data-i18n="privacy.p4">The hosting provider, InfinityFree, may keep standard server access logs, such as the IP address, the time of a request and the page requested.</p>
         </div>
       </div>
     </section>

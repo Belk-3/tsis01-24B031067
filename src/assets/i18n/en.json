@@ -4,6 +4,7 @@
 
   "skip": "Skip to content",
   "header.home": "Bekzhan M, back to the top",
+  "header.homePage": "Bekzhan M, home page",
   "header.menu": "Menu",
   "header.langGroup": "Choose language",
   "nav.label": "Sections",
@@ -29,6 +30,7 @@
 
   "education.title": "Education",
   "education.uniLabel": "University",
+  "education.uniCity": "Almaty",
   "education.uniProgramme": "Bachelor’s programme “Computer Systems and Software”, 3rd year",
   "education.schoolLabel": "School",
   "education.schoolName": "Kazakh-Turkish Lyceum (KTL), Almaty",
@@ -83,7 +85,8 @@
   "proj.campus.desc": "A room booking system for the campus, made for the Software Engineering course.",
   "proj.shanyraq.desc": "A real-estate marketplace.",
   "proj.labs.title": "Course labs",
-  "proj.labs.desc": "Lab work for the Web Development and Programming Principles II courses.",
+  "proj.labs.desc": "Lab assignments from two courses, each in its own repository.",
+  "proj.labs.pp2": "Programming Principles II",
   "proj.site.title": "This website",
   "proj.site.desc": "A static site in three languages, built with plain HTML, CSS and JavaScript.",
 
@@ -94,13 +97,33 @@
   "plans.long": "Work in systems architecture",
 
   "contact.title": "Contact",
-  "contact.intro": "You can reach me by university email, on GitHub or on Telegram.",
+  "contact.intro": "You can reach me by university email, on GitHub or on Telegram, or send a message with the form.",
   "contact.emailLabel": "University email",
+
+  "form.title": "Write a message",
+  "form.note": "All fields are required. “Send” opens your own email app with the message filled in. This site does not send or store anything.",
+  "form.name": "Your name",
+  "form.email": "Your email",
+  "form.message": "Message",
+  "form.submit": "Send",
+  "form.opened": "Your email app should now open with the message filled in. If nothing happens, write to b_myrzabekov@kbtu.kz.",
+  "form.mailSubject": "Message from the website",
+  "form.error.nameRequired": "Please enter your name.",
+  "form.error.emailRequired": "Please enter your email address.",
+  "form.error.emailInvalid": "Please enter a valid email address, for example name@example.com.",
+  "form.error.messageRequired": "Please write a message.",
 
   "privacy.title": "Privacy",
   "privacy.p1": "This site does not use cookies, analytics or trackers, and it does not load anything from other websites.",
-  "privacy.p2": "The only thing it can remember is the language you choose. That choice stays in your own browser (localStorage) and is never sent anywhere.",
-  "privacy.p3": "The contact links open your own email app or Telegram. The site itself does not receive or store your messages.",
+  "privacy.p2": "The site saves one thing: the language you choose. It is kept in your own browser (localStorage, key “lang”) and is never sent anywhere. Clearing this site’s data in your browser removes it.",
+  "privacy.p3": "The contact form and links open your own email app or Telegram. The site itself does not receive or store your messages.",
+  "privacy.p4": "The hosting provider, InfinityFree, may keep standard server access logs, such as the IP address, the time of a request and the page requested.",
 
-  "footer.source": "Source code"
+  "footer.source": "Source code",
+
+  "notfound.metaTitle": "Page not found — Bekzhan M",
+  "notfound.metaDescription": "This page does not exist on the personal website of Bekzhan M.",
+  "notfound.title": "Page not found",
+  "notfound.text": "The page you opened does not exist or has been moved. Everything on this site is on the home page.",
+  "notfound.home": "Go to the home page"
 }

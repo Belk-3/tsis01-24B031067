@@ -1,0 +1,14 @@
+# bekzhanm.freedev.app (InfinityFree). Upload with the rest of src/ to htdocs.
+
+# Show the site's own page for a missing URL.
+ErrorDocument 404 /404.html
+
+# Redirect plain HTTP to HTTPS.
+# Rules from InfinityFree's knowledge base article "How to force all traffic to HTTPS".
+# All three conditions must hold, so a request that already arrived over HTTPS
+# (directly, through InfinityFree's proxy or through Cloudflare) is never redirected again.
+RewriteEngine On
+RewriteCond %{HTTP:X-Forwarded-Proto} !https
+RewriteCond %{HTTPS} off
+RewriteCond %{HTTP:CF-Visitor} !{"scheme":"https"}
+RewriteRule (.*) https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]

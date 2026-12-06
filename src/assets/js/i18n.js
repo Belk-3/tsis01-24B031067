@@ -2,9 +2,14 @@
   Language switching (KK / RU / EN).
 
   - Loads assets/i18n/<lang>.json with fetch and keeps loaded dictionaries in memory.
-  - Puts each value into the element marked data-i18n="key", always with textContent.
-  - Attributes: data-i18n-attr="aria-label:key" (several pairs separated by ";").
-  - Updates <html lang>, <title>, <meta name="description"> and aria-pressed on the buttons.
+  - Puts each value into the element marked data-i18n="key", always with textContent
+    (this includes <title>).
+  - Attributes: data-i18n-attr="attr:key" (several pairs separated by ";"),
+    for example the meta description, aria-label or a data-* attribute.
+  - Sets <html lang> and aria-pressed on the language buttons.
+  - Starting language: ?lang= in the URL, then the saved choice (localStorage "lang"),
+    then the browser language, otherwise English.
+  - A language the visitor selects is saved in localStorage under the key "lang". Nothing else is stored.
   - If a dictionary cannot be loaded, the current texts stay and a short notice is shown.
 */
 (function () {
@@ -12,13 +17,68 @@
 
   const SUPPORTED = ['kk', 'ru', 'en'];
   const FALLBACK = 'en';
+  const STORAGE_KEY = 'lang';
+  const URL_PARAM = 'lang';
 
-  // Resolve the folder relative to this script, so the path also works from pages in other folders.
+  // Resolve the folder relative to this script, so the path also works from 404.html at any URL.
   const DICT_BASE = new URL('../i18n/', document.currentScript.src);
 
   const cache = new Map();
-  let current = SUPPORTED.includes(document.documentElement.lang) ? document.documentElement.lang : FALLBACK;
+  let current = normalize(document.documentElement.lang) || FALLBACK;
   let requested = null;
+
+  function normalize(value) {
+    const lang = String(value || '').trim().toLowerCase();
+    return SUPPORTED.includes(lang) ? lang : null;
+  }
+
+  // localStorage can be blocked (privacy settings, some embedded views); the site then simply forgets.
+  function readSavedLanguage() {
+    try {
+      return normalize(window.localStorage.getItem(STORAGE_KEY));
+    } catch (error) {
+      return null;
+    }
+  }
+
+  function saveLanguage(lang) {
+    try {
+      window.localStorage.setItem(STORAGE_KEY, lang);
+    } catch (error) {
+      // Storage is not available: the choice is not remembered, everything else still works.
+    }
+  }
+
+  function readUrlLanguage() {
+    return normalize(new URLSearchParams(window.location.search).get(URL_PARAM));
+  }
+
+  // If the page was opened with ?lang=, keep that parameter in step with the visitor's choice,
+  // so a reload or a copied link does not switch back to the old language.
+  function syncUrlLanguage(lang) {
+    const url = new URL(window.location.href);
+    if (url.searchParams.has(URL_PARAM) && url.searchParams.get(URL_PARAM) !== lang) {
+      url.searchParams.set(URL_PARAM, lang);
+      window.history.replaceState(window.history.state, '', url);
+    }
+  }
+
+  function readBrowserLanguage() {
+    const preferred = navigator.languages && navigator.languages.length
+      ? navigator.languages
+      : [navigator.language || ''];
+    for (const tag of preferred) {
+      const lang = normalize(String(tag).split('-')[0]);
+      if (lang) {
+        return lang;
+      }
+    }
+    return null;
+  }
+
+  function pickInitialLanguage() {
+    return readUrlLanguage() || readSavedLanguage() || readBrowserLanguage() || FALLBACK;
+  }
 
   async function loadDictionary(lang) {
     if (cache.has(lang)) {
@@ -58,14 +118,6 @@
         }
       });
     });
-
-    if (typeof dict['meta.title'] === 'string') {
-      document.title = dict['meta.title'];
-    }
-    const description = document.querySelector('meta[name="description"]');
-    if (description && typeof dict['meta.description'] === 'string') {
-      description.setAttribute('content', dict['meta.description']);
-    }
   }
 
   function markActiveButton(lang) {
@@ -84,12 +136,12 @@
   /**
    * Switch the page to `lang`. Resolves to true on success, false if the dictionary could not be used.
    * options.silent: do not show the notice on failure (used for the first, automatic load).
+   * options.remember: save the choice and update ?lang= (used when the visitor clicks a button).
    */
   async function setLanguage(lang, options) {
     const silent = Boolean(options && options.silent);
-    if (!SUPPORTED.includes(lang)) {
-      lang = FALLBACK;
-    }
+    const remember = Boolean(options && options.remember);
+    lang = normalize(lang) || FALLBACK;
     requested = lang;
 
     try {
@@ -102,6 +154,10 @@
       current = lang;
       markActiveButton(lang);
       showLoadNotice(false);
+      if (remember) {
+        saveLanguage(lang);
+        syncUrlLanguage(lang);
+      }
       return true;
     } catch (error) {
       console.error('i18n: could not load "' + lang + '"', error);
@@ -115,33 +171,21 @@
     }
   }
 
-  // First language from the browser settings that the site supports, otherwise English.
-  // Iteration 2 (B-06) adds the ?lang= parameter and the saved choice before this step.
-  function pickInitialLanguage() {
-    const preferred = navigator.languages && navigator.languages.length
-      ? navigator.languages
-      : [navigator.language || ''];
-    for (const tag of preferred) {
-      const base = String(tag).toLowerCase().split('-')[0];
-      if (SUPPORTED.includes(base)) {
-        return base;
-      }
-    }
-    return FALLBACK;
-  }
-
-  function t(key) {
+  function t(key, fallback) {
     const dict = cache.get(current);
-    return dict && typeof dict[key] === 'string' ? dict[key] : key;
+    if (dict && typeof dict[key] === 'string') {
+      return dict[key];
+    }
+    return fallback === undefined ? key : fallback;
   }
 
   document.querySelectorAll('button[data-lang]').forEach(function (button) {
     button.addEventListener('click', function () {
-      setLanguage(button.getAttribute('data-lang'));
+      setLanguage(button.getAttribute('data-lang'), { remember: true });
     });
   });
 
-  // Small API for main.js (for example, translated form messages in iteration 2).
+  // Small API for main.js.
   window.siteI18n = {
     setLanguage: setLanguage,
     t: t,
@@ -151,6 +195,6 @@
   };
 
   const initial = pickInitialLanguage();
-  // The English text is already in the HTML, so a failed first load needs no notice.
+  // The English text is already in the HTML, so a failed first load of English needs no notice.
   setLanguage(initial, { silent: initial === FALLBACK });
 })();
